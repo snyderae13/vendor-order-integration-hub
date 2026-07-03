@@ -1,0 +1,13 @@
+{
+  "vendorId": "",
+  "externalOrderId": "PO-456789",
+  "buyerName": "Komatsu Mining Corp",
+  "currency": "USD",
+  "lineItems": [
+    {
+      "sku": "PART-001",
+      "quantity": 10,
+      "unitPrice": 25.50
+    }
+  ]
+}

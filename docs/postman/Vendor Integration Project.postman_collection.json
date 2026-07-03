@@ -1,0 +1,234 @@
+{
+  "info": {
+    "_postman_id": "3f60c266-be90-45a9-8f6c-1c5f79652b89",
+    "name": "Vendor Integration Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "18612375"
+  },
+  "item": [
+    {
+      "name": "Receive Vendor Order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 202 Accepted\", function () {\r",
+              "    pm.response.to.have.status(202);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Integration status is ACCEPTED\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    pm.expect(response.integrationStatus).to.eql(\"ACCEPTED\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"External order ID is returned\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    pm.expect(response.externalOrderId).to.eql(\"PO-456789\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"vendorId\": \"VEND-1001\",\r\n  \"externalOrderId\": \"PO-456789\",\r\n  \"buyerName\": \"Komatsu Mining Corp\",\r\n  \"currency\": \"USD\",\r\n  \"lineItems\": [\r\n    {\r\n      \"sku\": \"PART-001\",\r\n      \"quantity\": 10,\r\n      \"unitPrice\": 25.50\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/vendor-orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vendor-orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Receive Vendor Order - Invaild Missing Vendor ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400 Bad Request\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Integration status is REJECTED\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    pm.expect(response.integrationStatus).to.eql(\"REJECTED\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validation message is returned\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    pm.expect(response.message).to.eql(\"Validation failed\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Errors array is returned\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    pm.expect(response.errors).to.be.an(\"array\");\r",
+              "    pm.expect(response.errors.length).to.be.greaterThan(0);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"vendorId\": \"\",\r\n  \"externalOrderId\": \"PO-456789\",\r\n  \"buyerName\": \"Komatsu Mining Corp\",\r\n  \"currency\": \"USD\",\r\n  \"lineItems\": [\r\n    {\r\n      \"sku\": \"PART-001\",\r\n      \"quantity\": 10,\r\n      \"unitPrice\": 25.50\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/vendor-orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vendor-orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Receive Vendor Order - Invaild Empty Line Items",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400 Bad Request\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Integration status is REJECTED\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    pm.expect(response.integrationStatus).to.eql(\"REJECTED\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validation message is returned\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    pm.expect(response.message).to.eql(\"Validation failed\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Errors array is returned\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    pm.expect(response.errors).to.be.an(\"array\");\r",
+              "    pm.expect(response.errors.length).to.be.greaterThan(0);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"vendorId\": \"VEND-1001\",\r\n  \"externalOrderId\": \"PO-456789\",\r\n  \"buyerName\": \"Komatsu Mining Corp\",\r\n  \"currency\": \"USD\",\r\n  \"lineItems\": []\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/vendor-orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "vendor-orders"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
